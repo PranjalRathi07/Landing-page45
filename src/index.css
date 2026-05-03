@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-matte: #0a0a0c;
+  --color-matte-soft: #111114;
+  --color-matte-elevated: #16161a;
+  --color-pitch: #0d2818;
+  --color-pitch-deep: #07150f;
+  --color-pitch-glow: #1f5c3a;
+  --color-gold: #d4af37;
+  --color-gold-bright: #f0d060;
+  --color-gold-dim: #8a7020;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-matte);
+  color: #e8e6e3;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(212, 175, 55, 0.45),
+      0 0 24px rgba(212, 175, 55, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(212, 175, 55, 0),
+      0 0 40px rgba(212, 175, 55, 0.45);
+  }
+}
+
+@keyframes shimmer-line {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-glow {
+    animation: none;
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+  }
+}
